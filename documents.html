@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documents - Hootie Pilot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-lg flex flex-col hidden md:flex">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-gray-800">Hootie Pilot</h1>
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="index.html"
+                class="block px-4 py-2 rounded-lg hover:bg-blue-100 text-gray-700 font-medium">Dashboard</a>
+            <a href="documents.html"
+                class="block px-4 py-2 rounded-lg bg-blue-100 text-blue-700 font-medium">Documents</a>
+        </nav>
+    </aside>
+
+    <!-- Mobile Topbar -->
+    <div class="md:hidden w-full bg-white shadow flex justify-between items-center p-4">
+        <h1 class="text-xl font-bold text-gray-800">Hootie Pilot</h1>
+        <select id="mobile-tab" class="border rounded px-2 py-1" onchange="location.href=this.value">
+            <option value="index.html">Dashboard</option>
+            <option value="documents.html" selected>Documents</option>
+        </select>
+    </div>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 md:p-8 overflow-auto">
+        <h2 class="text-3xl font-bold mb-6 text-gray-800">Documents</h2>
+
+        <!-- Upload Section -->
+        <div class="bg-white p-8 rounded-2xl shadow-md mb-8">
+            <form id="uploadForm" class="space-y-6">
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-1">Document Type</label>
+                    <select id="documentType"
+                        class="w-full border-gray-300 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none">
+                        <option value="">Select document type</option>
+                        <option value="Identification">Identification</option>
+                        <option value="Appraisal">Appraisal</option>
+                        <option value="Agreement">Agreement</option>
+                        <option value="Amendment">Amendment</option>
+                        <option value="Disclosure">Disclosure</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="dropArea"
+                    class="relative flex flex-col items-center justify-center w-full border-2 border-dashed border-gray-300 rounded-2xl bg-gray-50 hover:bg-blue-50 transition-all cursor-pointer p-10 group">
+
+                    <input id="fileInput" type="file" class="absolute inset-0 opacity-0 cursor-pointer" multiple>
+
+                    <div class="text-center">
+                        <i class="fa-solid fa-cloud-upload-alt text-gray-400 text-6xl group-hover:text-blue-500 transition"></i>
+                        <p class="text-gray-600 mt-3 group-hover:text-blue-600 transition font-medium">
+                            Drag & Drop files here, or click to browse
+                        </p>
+                        <p class="text-gray-400 text-sm mt-1">Supports multiple files</p>
+                    </div>
+                </div>
+
+                <p id="fileNameDisplay" class="mt-2 text-gray-700 text-sm"></p>
+
+                <button id="uploadBtn" type="submit"
+                    class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition disabled:opacity-50">
+                    Upload
+                </button>
+
+                <p id="message" class="mt-2 text-gray-600 text-sm text-center"></p>
+            </form>
+        </div>
+
+    </main>
+
+    <script src="js/tabs.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+
+</html>
